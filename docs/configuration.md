@@ -14,13 +14,13 @@ then the files you can drop into the config folder ([themes](#writing-a-theme),
 `conf.json` lives in a per-platform folder. The systray menu can open it, and the path is
 printed at startup when launched from a terminal on Linux or macOS.
 
-| Platform | Location |
-|---|---|
-| Windows | `%appdata%\jellyfin-mpv-shim\conf.json` |
-| Linux | `~/.config/jellyfin-mpv-shim/conf.json` |
+| Platform        | Location                                                                              |
+| --------------- | ------------------------------------------------------------------------------------- |
+| Windows         | `%appdata%\jellyfin-mpv-shim\conf.json`                                               |
+| Linux           | `~/.config/jellyfin-mpv-shim/conf.json`                                               |
 | Linux (Flatpak) | `~/.var/app/com.github.iwalton3.jellyfin-mpv-shim/config/jellyfin-mpv-shim/conf.json` |
-| macOS | `~/Library/Application Support/jellyfin-mpv-shim/conf.json` |
-| Cygwin | `~/.config/jellyfin-mpv-shim/conf.json` |
+| macOS           | `~/Library/Application Support/jellyfin-mpv-shim/conf.json`                           |
+| Cygwin          | `~/.config/jellyfin-mpv-shim/conf.json`                                               |
 
 `--config DIR` uses another folder (and runs a separate instance — see the README's
 [Tips](../README.md#run-multiple-instances)). The file is read as UTF-8, with or without a
@@ -433,11 +433,11 @@ Signs worth knowing on PipeWire/PulseAudio:
     and `strong` can soften fine low-contrast texture. Each step costs some GPU.
   - What each writes (mpv's defaults: 1 iteration, threshold 48, range 16, grain 32):
 
-    | | iterations | threshold | range | grain |
-    |---|---|---|---|---|
-    | `light` | 1 | 32 | 16 | 16 |
-    | `standard` | 2 | 48 | 14 | 24 |
-    | `strong` | 4 | 64 | 12 | 32 |
+    |            | iterations | threshold | range | grain |
+    | ---------- | ---------- | --------- | ----- | ----- |
+    | `light`    | 1          | 32        | 16    | 16    |
+    | `standard` | 2          | 48        | 14    | 24    |
+    | `strong`   | 4          | 64        | 12    | 32    |
 
     Range falls as iterations rise because mpv's radius grows with each iteration.
   - The parameters are not exposed individually: leave this `off` and set `deband*` in your
@@ -508,10 +508,11 @@ settings**.
     `close_to_tray` (or `allow_background`), `start_minimized` and `fullscreen`.
 - `cast_backdrop_enabled` - Whether to now to show an image on the "Ready to cast" screen. Default: `true`.
   - Only relevant when running with `headless` set to `true`.
-- `cast_backdrop_image` - Path to pull the "Ready to cast" background image from.
+- `cast_backdrop_image` - Path to pull the "Ready to cast" background image from. Default `null`.
   - When empty `""` or `null` a random image of type `backdrop` will be pulled from the Jellyfin server.
-  - When filled out, this path will be loaded as an image.
-  - Only relevant when running with `headless` and `cast_backdrop_enabled` set to `true`
+  - When filled out, this path will be loaded as an image, `~/` expansion and relative paths are supported.
+  - The path is relative to the config directory, see [config file locations](#the-config-file).
+  - Only relevant when running with `headless` and `cast_backdrop_enabled` set to `true`.
 - `connect_retry_mins` - At launch, keep retrying the server this many minutes before showing
   the login screen. Default: `0`
 - `health_check_interval` - Seconds between server connection checks; `null` disables them.
@@ -720,24 +721,24 @@ A theme states only what it changes; everything else comes from the default them
 Colours are `"rrggbb"`, `#` optional. Mistakes are logged (Settings → Logs) and skipped, and
 the rest of the theme applies.
 
-| Key | Meaning |
-| --- | --- |
-| `name` | Label in the dropdown. Defaults to the file name. |
-| `palette` | Colour table; see below. |
-| `browse_bg` | mpv's `background-color` behind the browser, `"#rrggbb"`. |
-| `glow` | Accent halo behind bold titles and around the selected card. |
-| `rounded` | Rounded cards instead of square. |
-| `accent_buttons` | Accent-bordered top bar and settings tabs. |
-| `badge_shadow` | Tile badges as a white mark with a drop shadow, instead of a filled pill. |
-| `arrow_mode` | `header` (a pair of arrows in the section heading) or `overlay` (round buttons over the artwork). |
-| `arrow_bg`, `arrow_alpha` | Fill and opacity (0–255) of the `overlay` buttons. |
-| `hud_accent` | Accent over *video* (the seek bar). `null` follows `ACCENT`; set it if your accent is hard to see on a moving picture. |
-| `window_gradient` | Vertical background ramp, e.g. `[[0.0, "0f3562"], [0.5, "1162a4"], [1.0, "03215f"]]`, or `null`. |
-| `topbar_gradient` | The same, horizontally across the top bar. |
-| `poster_scale` | Cover-size multiplier (the `poster_scale` setting overrides it). |
-| `heading_size` | Section-title font size. |
-| `tile_landscape` | `[width, height]` of landscape tiles. |
-| `tile_title_size`, `tile_sub_size` | Tile caption font sizes; `null` for stock. |
+| Key                                | Meaning                                                                                                                |
+| ---------------------------------- | ---------------------------------------------------------------------------------------------------------------------- |
+| `name`                             | Label in the dropdown. Defaults to the file name.                                                                      |
+| `palette`                          | Colour table; see below.                                                                                               |
+| `browse_bg`                        | mpv's `background-color` behind the browser, `"#rrggbb"`.                                                              |
+| `glow`                             | Accent halo behind bold titles and around the selected card.                                                           |
+| `rounded`                          | Rounded cards instead of square.                                                                                       |
+| `accent_buttons`                   | Accent-bordered top bar and settings tabs.                                                                             |
+| `badge_shadow`                     | Tile badges as a white mark with a drop shadow, instead of a filled pill.                                              |
+| `arrow_mode`                       | `header` (a pair of arrows in the section heading) or `overlay` (round buttons over the artwork).                      |
+| `arrow_bg`, `arrow_alpha`          | Fill and opacity (0–255) of the `overlay` buttons.                                                                     |
+| `hud_accent`                       | Accent over *video* (the seek bar). `null` follows `ACCENT`; set it if your accent is hard to see on a moving picture. |
+| `window_gradient`                  | Vertical background ramp, e.g. `[[0.0, "0f3562"], [0.5, "1162a4"], [1.0, "03215f"]]`, or `null`.                       |
+| `topbar_gradient`                  | The same, horizontally across the top bar.                                                                             |
+| `poster_scale`                     | Cover-size multiplier (the `poster_scale` setting overrides it).                                                       |
+| `heading_size`                     | Section-title font size.                                                                                               |
+| `tile_landscape`                   | `[width, height]` of landscape tiles.                                                                                  |
+| `tile_title_size`, `tile_sub_size` | Tile caption font sizes; `null` for stock.                                                                             |
 
 Palette colours: `WINDOW_BG`, `CARD_BG`, `PANEL_BG`, `PLACEHOLDER_BG`, `BUTTON_BG`,
 `BUTTON_ACTIVE`, `ENTRY_BG`, `BORDER`, `TEXT_FG`, `SUBTLE_FG`, `ACCENT`, `ACCENT_HOVER`,
@@ -827,11 +828,11 @@ offline and not yet sent to the server is lost either way.
 
 These are ignored if still in your `conf.json`:
 
-| Old setting | Now |
-|---|---|
-| `enable_osc` | `osc_style: none` (not migrated) |
-| `display_mirroring` | Mirroring is always on; see `display_mirror_summon` |
-| `snapped_scrolling`, `force_scroll_snapping` | `scroll_mode: row` (not migrated) |
-| `thumbnail_osc_builtin` | `osc_style: custom` (not migrated) |
-| `skip_intro_*`, `skip_credits_*` | `segment_intro`, `segment_outro` (migrated) |
-| `seek_up`, `seek_down`, `seek_left`, `seek_right`, `seek_*_exact` | `input.conf` (migrated) |
+| Old setting                                                       | Now                                                 |
+| ----------------------------------------------------------------- | --------------------------------------------------- |
+| `enable_osc`                                                      | `osc_style: none` (not migrated)                    |
+| `display_mirroring`                                               | Mirroring is always on; see `display_mirror_summon` |
+| `snapped_scrolling`, `force_scroll_snapping`                      | `scroll_mode: row` (not migrated)                   |
+| `thumbnail_osc_builtin`                                           | `osc_style: custom` (not migrated)                  |
+| `skip_intro_*`, `skip_credits_*`                                  | `segment_intro`, `segment_outro` (migrated)         |
+| `seek_up`, `seek_down`, `seek_left`, `seek_right`, `seek_*_exact` | `input.conf` (migrated)                             |
